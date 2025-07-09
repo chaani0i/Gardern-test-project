@@ -23,9 +23,6 @@ import handleCreateCocoon from '../../_handlers/handle-create-cocoon'
 import UploadButton from '../../_components/upload-button'
 import CommonBodyCard from '@/components/common-body-card'
 import RadialPolygon from '@/components/molecules/radial-polygon/radial-polygon'
-import { BodyCard } from '@/components/organisms/body-card/body-card'
-import { Tooltip } from '@/components/atoms/tooltip'
-import { CustomHeaderCard } from '@/features/layout/footer/custom-header-card'
 interface props {
   specialEco: string
   specialEcosystem: any
@@ -39,7 +36,7 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
   const [uploadErr, setUploadErr] = useState('')
   const [creatingCocoon, setCreatingCocoon] = useState(false)
   const [description, setDescription] = useState(
-    'Let your spirit run free, blooming in every direction',
+    'Make it yours—choose how you’ll be seen and the environment of your blooming.',
   )
 
   const { setStepperContent, stepperContent, currentStep, setCurrentStep } =
@@ -58,16 +55,11 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
     sm: 200,
     md: 225,
   })
-  const OctagonSize = useResponsiveValue<string | number>({
-    base: 180,
-    sm: 200,
-    md: 50,
-  })
 
   const router = useRouter()
 
   async function handleAvatarSelect(file: File, previewUrl: string) {
-    setDescription('Let your spirit run free, blooming in every direction')
+    setDescription('Make it yours—choose how you’ll be seen and the environment of your blooming.')
     setAvatarUploading(true)
     // setAvatarFile(file)
     setAvatarPreviewUrl(previewUrl)
@@ -247,44 +239,11 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cocoon, specialEcosystem])
 
-  const sliders = [
-    {
-      id: 'big-ideas',
-      label: 'big ideas',
-      badge: 'the spark that ignites your vision',
-      defaultValue: 50,
-    },
-    {
-      id: 'main-points',
-      label: 'main points',
-      badge: 'the spark that ignites your vision',
-      defaultValue: 50,
-    },
-    {
-      id: 'facts',
-      label: 'facts and flourishes',
-      badge: 'the spark that ignites your vision',
-      defaultValue: 50,
-    },
-    {
-      id: 'editing',
-      label: 'editing',
-      badge: 'the spark that ignites your vision',
-      defaultValue: 50,
-    },
-    {
-      id: 'polish',
-      label: 'final polish',
-      badge: 'the spark that ignites your vision',
-      defaultValue: 50,
-    },
-  ]
-
   return (
     <div className="flex size-full flex-col items-center">
       <div
         style={{ width: octagonSize, height: octagonSize }}
-        className="relative mt-[-65px] md:mt-[-60px] z-0 flex flex-col items-center justify-center gap-[57.85px]"
+        className="relative mt-[-65px] md:mt-[-60px] z-20 flex flex-col items-center justify-center gap-[57.85px]"
       >
         <RadialPolygon
           sides={8}
@@ -316,7 +275,7 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
                   ? avatarPreviewUrl
                   : user?.avatar?.url
                     ? user?.avatar?.url
-                    : '/assets/main.svg'
+                    : '/assets/onboarding/bee.png'
               }
               className="h-full object-cover object-center"
               style={{
@@ -370,27 +329,12 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
       </div>
 
       <DesignContextProvider stroke="rgb(var(--color-11))" strokeWidth={4}>
-        <BodyCard
-          title={['creativity', 'Compost']}
-          className="min-h-[1278px] w-full justify-start bg-cover flex flex-col gap-10 max-w-[1440px] items-center z-0"
-          headerCardType="separated"
-          roofAngle={38}
-          headerCardProps={{
-            tipAngle: 75,
-            className:
-              'text-[22px] bg-[radial-gradient(circle,_#825FA3_10%,_#100E1A_70%)] h-[65px] md:h-[88px] min-w-[90%] max-w-[300px] sm:min-w-[420px] md:min-w-[554.63px] md:max-w-[554.63px]',
-            classNames: {
-              name: 'h-full w-full flex justify-center items-center',
-              leftTitle:
-                'text-[22px] text-[#FFFFFF] leading-[44.6px] sm:text-[28px] sm:leading-[54.6px] md:text-[36px] md:leading-[76.07px] font-black',
-              rightTitle:
-                'text-[22px] text-[#FFFFFF] leading-[44.6px] sm:text-[28px] sm:leading-[54.6px] md:text-[36px] md:leading-[76.07px] font-black',
-            },
-            separatorFill: '#F2EB2E',
-            separatorStroke: 0,
-          }}
+        <CommonBodyCard
+          title={['inner', 'Landscape']}
+          headerCardType="bracketed"
+          className="mt-[-55px] sm:mt-[-70px] md:mt-[-80px] mb-[60px] md:mb-0 md:pb-[100px] h-full flex-grow w-full justify-start"
         >
-          <section className="w-full flex flex-col gap-10 items-center justify-between relative">
+          <section className="h-full w-full flex flex-col gap-10 items-center justify-between relative">
             <div
               className="hidden absolute m-auto w-full md:flex justify-between z-40"
               style={{ maxWidth: '820px', transform: `translateY(calc(-50% - 2px))` }}
@@ -440,160 +384,25 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
                 {description}
               </p>
 
-              <div className="relative w-full max-w-[760px] mx-auto">
-                {/* Background image shape */}
-                <img
-                  src="/assets/Union.svg"
-                  alt="border"
-                  className="w-full h-auto object-contain pointer-events-none"
+              <div className="flex items-center justify-center gap-[89px] sm:gap-[120px] md:gap-[158px]">
+                <UploadButton
+                  onFileSelect={handleAvatarSelect}
+                  text="avatar"
+                  disable={creatingCocoon || isLoading}
                 />
 
-                {/* 'me' label on border (left side) */}
-
-                {/* Content over the image */}
-                <section className="absolute inset-0 flex flex-col items-center justify-start px-4">
-                  {/* Header Hexagon */}
-                  <div className="relative">
-                    <img src="/assets/Rectangle.svg" />
-                    <p className="text-[#131313] top-2 left-[30%] absolute font-700 font-bold text-[24px]">
-                      AI humometer
-                    </p>
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-center text-white text-sm mb-10 mt-6">
-                    how much is your writing, and how much from AI?
-                  </p>
-
-                  {/* Sliders */}
-                  <div className="flex flex-col gap-10 w-full">
-                    {sliders.map((slider) => (
-                      <div key={slider.id} className="relative flex flex-col items-center w-full">
-                        <div className="absolute top-[34%] -left-3 -translate-y-1/2 -translate-x-1/2 z-20">
-                          <RegularOctagon
-                            strokeWidth={5}
-                            stroke="rgb(var(--color-4))"
-                            className="flex items-center justify-center font-bold text-xs w-[40px] h-[40px] bg-[#1B0B2E] text-white"
-                          >
-                            me
-                          </RegularOctagon>
-                        </div>
-
-                        {/* 'AI' label on border (right side) */}
-                        <div className="absolute top-[34%] -right-3 -translate-y-1/2 translate-x-1/2 z-20">
-                          <RegularOctagon
-                            strokeWidth={5}
-                            stroke="rgb(var(--color-4))"
-                            className="flex items-center justify-center font-bold text-xs w-[40px] h-[40px] bg-[#1B0B2E] text-white"
-                          >
-                            AI
-                          </RegularOctagon>
-                        </div>
-                        {/* Slider label */}
-                        <span className="absolute -top-8 left-8 text-sm font-semibold capitalize text-white">
-                          {slider.label}
-                        </span>
-
-                        {/* Badge */}
-                        {/* {slider.badge && (
-                          <div className="absolute -top-12 bg-yellow-400 text-black text-[10px] px-3 py-[2px] font-bold rounded-[4px]">
-                            {slider.badge}
-                          </div>
-                        )} */}
-
-                        <style>
-                          {`
-    .octagon-slider {
-      appearance: none;
-      width: 100%;
-      height: 20px;
-      background: transparent;
-      z-index: 100;
-      position: relative;
-    }
-
-    .octagon-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 36px;
-      width: 36px;
-      background: #8959E6; /* fill color */
-      clip-path: polygon(
-        30% 0%, 70% 0%,
-        100% 30%, 100% 70%,
-        70% 100%, 30% 100%,
-        0% 70%, 0% 30%
-      );
-      border: 2px solid white; /* adds a visible border */
-      cursor: pointer;
-      margin-top: -20px;
-      transform: rotate(21deg);
-    }
-
-    .octagon-slider::-moz-range-thumb {
-      height: 36px;
-      width: 36px;
-      background: #8959E6;
-      clip-path: polygon(
-        30% 0%, 70% 0%,
-        100% 30%, 100% 70%,
-        70% 100%, 30% 100%,
-        0% 70%, 0% 30%
-      );
-      border: 2px solid white;
-      transform: rotate(21deg);
-      cursor: pointer;
-    }
-  `}
-                        </style>
-                        {/* Range Track */}
-                        <div className="relative w-full">
-                          <Tooltip
-                            content={slider.badge}
-                            polygon={Rexagon}
-                            className="h-[40px] w-[250px] bg-[#F2EB2E] text-[13px] font-bold text-color-8"
-                            tipAngle={120}
-                            classNames={{
-                              base: 'before:w-[20px] before:h-[20px] before:bg-color-2',
-                            }}
-                            strokeWidth={0}
-                            showArrow
-                            placement="top"
-                          >
-                            <input
-                              type="range"
-                              min="0"
-                              max="100"
-                              defaultValue={slider.defaultValue}
-                              className="octagon-slider"
-                            />
-                          </Tooltip>
-
-                          <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-[#7437AA] transform -translate-y-1/2 z-0" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Bottom Hexagon */}
-                  <div className="w-full flex justify-center mt-12">
-                    {/* <RegularOctagon
-                      sides={5}
-                      stroke="none"
-                      className="w-[60px] h-[60px] bg-yellow-400 flex items-center justify-center"
-                    >
-                      <p className="text-[#1B0B2E] text-[32px] leading-none font-bold">−</p>
-                    </RegularOctagon> */}
-                    <RegularOctagon
-                      strokeWidth={5}
-                      stroke="#F2EB2E"
-                      className="w-[60px] h-[60px] bg-[#F6AA22]  border-[#F2EB2E]  border-[4px] flex items-center justify-center"
-                    >
-                      <p className=" text-[32px] text-white leading-none font-bold">−</p>
-                    </RegularOctagon>
-                  </div>
-                </section>
+                <UploadButton
+                  onFileSelect={handleLandscapeSelect}
+                  text="landscape"
+                  disable={creatingCocoon || isLoading}
+                />
               </div>
+
+              {uploadErr && (
+                <p className="text-center text-base sm:text-lg md:text-xl font-bold text-[#FF3B30]">
+                  {uploadErr}
+                </p>
+              )}
             </section>
 
             <section className="z-40 p-5 flex md:hidden w-full items-center justify-between">
@@ -677,16 +486,7 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
               </RegularPolygon>
             </section>
           </section>
-
-          <CustomHeaderCard
-            tipAngle={75}
-            strokeWidth={3}
-            stroke={'rgb(var(--color-1))'}
-            className="w-[336px] bg-color-1 h-[26px] mt-10 mb-5 md:h-[45px]"
-          >
-            <p className="text-black font-bold text-[24px]">next</p>
-          </CustomHeaderCard>
-        </BodyCard>
+        </CommonBodyCard>
       </DesignContextProvider>
     </div>
   )
