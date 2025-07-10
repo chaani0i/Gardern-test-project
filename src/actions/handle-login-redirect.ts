@@ -7,47 +7,31 @@ import { payload } from '@/utils/payload'
 
 export default async function handleLoginRedirect() {
   const { creator } = await getCurrentCreator()
+  if (!creator) return
 
-  if (!creator) {
-    return
-  }
+  console.log('Creator ID:', creator.id)
 
   const specialEcosystems = await getSpecialEcosystems()
-
   if (specialEcosystems.length === 0) {
     console.error('No specialeco found')
     return
   }
 
+  console.log('Special Ecosystem:', specialEcosystems[0].id)
+
   const { docs: cocoon } = await payload.find({
     collection: 'cocoon',
     where: {
-      creator: {
-        equals: creator.id,
-      },
-      specialeco: {
-        equals: specialEcosystems[0].id,
-      },
+      creator: { equals: creator.id },
+      specialeco: { equals: specialEcosystems[0].id },
     },
   })
 
-  const stepRoutes = [
-    '/onboarding/landscape',
-    '/onboarding/zone',
-    '/onboarding/name',
-    '/onboarding/bio',
-    '/onboarding/grow',
-  ]
+  console.log('Cocoon:', cocoon)
 
   if (!cocoon || cocoon.length === 0) {
-    return redirect(`/onboarding-action`)
+    return redirect('/garden-test-screen1')
   }
 
-  if (cocoon[0].step && cocoon[0].step < 5) {
-    return redirect(
-      `/${encodeURIComponent(specialEcosystems[0].id)}${stepRoutes[cocoon[0].step - 1]}`,
-    )
-  }
-
-  return redirect(`/${encodeURIComponent(specialEcosystems[0].id)}/builder`)
+  return redirect('/garden-test-screen1')
 }
