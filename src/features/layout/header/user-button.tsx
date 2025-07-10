@@ -48,6 +48,14 @@ const UserButton = () => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <div className="flex gap-[9px] items-center">
+          <p
+            className={twMerge(
+              'w-[120px] text-color-1 font-bold text-lg leading-[100%] truncate',
+              width > 1244 ? 'block' : 'hidden',
+            )}
+          >
+            {user.username || 'Jacqueline'}
+          </p>
           <Avatar
             src={user?.avatar?.url ?? '/assets/home/avatar.png'}
             polygon={RegularPolygon}
@@ -56,15 +64,6 @@ const UserButton = () => {
             strokeWidth={2}
             className="h-[40px] md:h-[40px] w-[40px] md:w-[40px]"
           />
-
-          <p
-            className={twMerge(
-              'w-[120px] text-color-1 font-bold text-lg leading-[100%] truncate',
-              width > 1244 ? 'block' : 'hidden',
-            )}
-          >
-            {user.username}
-          </p>
         </div>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="border-0 px-4 py-2 bg-color-2">
