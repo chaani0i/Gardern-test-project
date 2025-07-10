@@ -66,22 +66,30 @@ export default function DashboardHeader({ specialEco }: DashboardHeaderProps) {
         classNames={{ wrapper: 'max-w-[unset] bg-transparent items-start' }}
       >
         <div className="relative w-full h-[60px] flex items-center justify-between">
-          <nav className="h-full flex-1 flex items-center justify-start gap-8 md:gap-[55px]">
+          <nav className="h-full flex-1 flex items-center justify-start gap-8 ">
             <Link href={'/'}>
               <Logo className="h-[60px] w-[130px] overflow-hidden text-color-2" />
             </Link>
 
             <Link href={'/'} className="group text-color-2 hover:text-color-1 flex gap-2">
-              {/* <div className="w-8 h-8">
-                    <DropletsIcon />
-                  </div> */}
-              <span className="text-center text-base sm:text-[20px] font-black">wellgorithms</span>
-              {/* <div className="w-8 h-8">
-                <SunshineIcon />
-              </div> */}
+              <span className="text-center text-color-1 text-base sm:text-[20px] font-black">
+                Create
+              </span>
             </Link>
+          </nav>
 
-            {/* <WellgorithmsMenu /> */}
+          <nav className="h-full flex-1 flex items-center justify-start gap-2">
+            <div
+              className={twMerge('flex items-center gap-[10px]', width > 1200 ? 'px-10' : 'px-0')}
+            >
+              <div className="text-color-2 w-[34px] h-[34px] hover:text-color-1">
+                <img src="assets/navbar/nav.svg" className="object-cover" />
+              </div>
+
+              <div className="text-color-2 w-[34px] h-[34px] hover:text-color-1">
+                <img src="assets/navbar/navSun.svg" className="object-cover" />
+              </div>
+            </div>
           </nav>
 
           <div className="hidden w-[460px] lg:w-[560px] md:relative md:flex md:items-center md:gap-14">
@@ -104,7 +112,6 @@ export default function DashboardHeader({ specialEco }: DashboardHeaderProps) {
                     <Link
                       key={ecosystem.id}
                       href={`/${encodeURIComponent(ecosystem.id)}`}
-                      // onClick={() => reset()}
                       className={twMerge(
                         `w-[28px] hover:text-color-1 flex flex-col items-center gap-0.5`,
                         currentSpecialEco === ecosystem.id ? 'text-color-1' : 'text-color-2',
@@ -144,7 +151,7 @@ export default function DashboardHeader({ specialEco }: DashboardHeaderProps) {
                   </RegularPolygon>
 
                   <RegularPolygon sides={8} className="w-11 h-11 bg-color-3">
-                    <div className="w-4 text-color-2/80">{/* <CoffeeWithLeaveIcon /> */}</div>
+                    <img src="assets/navbar/polygon.svg" className="object-cover" />
                   </RegularPolygon>
 
                   <RegularPolygon sides={8} className="w-8 h-8 bg-color-3">
@@ -155,113 +162,23 @@ export default function DashboardHeader({ specialEco }: DashboardHeaderProps) {
             </div>
           </div>
 
-          <nav className="h-full flex-1 flex items-center justify-between gap-8">
+          <nav className="h-full flex-1 mt-1 flex items-center justify-between gap-8">
             <div
-              className={twMerge('flex items-center gap-[50px]', width > 1200 ? 'px-10' : 'px-0')}
+              className={twMerge('flex items-center gap-[10px]', width > 1200 ? 'px-10' : 'px-0')}
             >
-              <Link href={'/'} className="text-color-2 hover:text-color-1">
-                <DetoxBirdIcon />
-              </Link>
+              <div className="text-color-2 w-[34px] h-[34px] hover:text-color-1">
+                <img src="assets/navbar/detox.svg" className="object-cover" />
+              </div>
 
-              <Link href={'/'} className="text-color-2 hover:text-color-1">
-                <DoubleSearchIcon className="w-8 h-8" />
-              </Link>
+              <div className="text-color-2 w-[34px] h-[34px] hover:text-color-1">
+                <img src="assets/navbar/search.svg" className="object-cover" />
+              </div>
             </div>
 
-            <div className="min-w-[120px]">
+            <div className="min-w-[220px] flex justify-end">
               <UserButton />
             </div>
           </nav>
-        </div>
-      </Navbar>
-
-      <Navbar
-        className="relative flex md:hidden w-full h-full bg-transparent"
-        isBlurred={false}
-        classNames={{ wrapper: 'max-w-[unset] bg-transparent px-0' }}
-      >
-        <div className="w-full h-[80px] relative flex flex-col items-center gap-14">
-          <NavbarContent
-            justify="center"
-            polygon={Rectagon}
-            chamferLength={{
-              topLeft: { x: 0, angle: 0 },
-              topRight: { x: 0, angle: 0 },
-              bottomLeft: width < 640 ? { x: 50, angle: 35 } : { x: 140, angle: 45 },
-              bottomRight: width < 640 ? { x: 50, angle: 35 } : { x: 140, angle: 45 },
-            }}
-            className="flex w-full px-5 pb-5 text-white md:hidden items-end justify-center bg-gradient-to-b from-color-8 via-color-8/70 via-70% to-color-9"
-            stroke={'rgb(var(--color-4))'}
-            borderWidths={[0, 0, 4, 4, 4, 0]}
-            strokeWidth={4}
-          >
-            <div className="flex w-full items-center justify-center gap-20">
-              {/* <Link
-                href={'/'}
-                className="w-[28px] shrink-0 sm:w-[36px] text-[#FFFFFF70] hover:text-color-1"
-              >
-                <FlowerIcon />
-              </Link>
-              <Link
-                href={'/'}
-                className="w-[28px] shrink-0 sm:w-[36px] text-[#FFFFFF70] hover:text-color-1"
-              >
-                <LeaveIcon />
-              </Link>
-              <Link
-                href={'/'}
-                className="w-[28px] shrink-0 sm:w-[36px] text-[#FFFFFF70] hover:text-color-1"
-              >
-                <MushroomIcon />
-              </Link>
-              <Link
-                href={'/'}
-                className="w-[28px] shrink-0 sm:w-[36px] text-[#FFFFFF70] hover:text-color-1"
-              >
-                <BullshitIcon />
-              </Link> */}
-
-              {specialEco.length > 0 &&
-                specialEco.map((ecosystem, index) => (
-                  <Link
-                    key={ecosystem.id}
-                    href={`/${encodeURIComponent(ecosystem.id)}`}
-                    // onClick={() => reset()}
-                    className={twMerge(
-                      `w-[28px] hover:text-color-1 flex flex-col items-center gap-0.5`,
-                      currentSpecialEco === ecosystem.id ? 'text-color-1' : 'text-color-2/80',
-                    )}
-                  >
-                    {ecoIcon[index]}
-                    {currentSpecialEco === ecosystem.id && (
-                      <span className="text-[9px] font-semibold text-color-1">
-                        {ecosystem.name}
-                      </span>
-                    )}
-                  </Link>
-                ))}
-            </div>
-          </NavbarContent>
-          <div className="absolute bottom-[-65px] left-1/2 mb-[50px] flex h-[34px] w-[250px] -translate-x-1/2 transform items-center">
-            <div className="gap-0 flex items-center justify-around w-full">
-              <DesignContextProvider stroke="rgb(var(--color-4))" strokeWidth={3}>
-                <RegularPolygon
-                  sides={8}
-                  className="w-8 h-8 bg-color-3 flex items-center justify-center"
-                >
-                  <div className="w-4 text-color-2/80">{/* <CoffeeCupIcon /> */}</div>
-                </RegularPolygon>
-
-                <RegularPolygon sides={8} className="w-11 h-11 bg-color-3">
-                  <div className="w-4 text-color-2/80">{/* <CoffeeWithLeaveIcon /> */}</div>
-                </RegularPolygon>
-
-                <RegularPolygon sides={8} className="w-8 h-8 bg-color-3">
-                  <div className="w-4 text-color-2/80">{/* <BullshitIcon /> */}</div>
-                </RegularPolygon>
-              </DesignContextProvider>
-            </div>
-          </div>
         </div>
       </Navbar>
     </header>
