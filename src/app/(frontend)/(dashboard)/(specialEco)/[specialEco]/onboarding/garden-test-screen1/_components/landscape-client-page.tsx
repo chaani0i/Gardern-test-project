@@ -389,6 +389,10 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
             separatorFill: '#F2EB2E',
             separatorStroke: 0,
           }}
+          style={{
+            background:
+              'linear-gradient(to right, rgba(16, 14, 26, 1), rgba(130, 95, 163, 1), rgba(16, 14, 26, 1))',
+          }}
         >
           <section className="w-full flex flex-col gap-10 items-center justify-between relative">
             <div
@@ -436,7 +440,7 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
             </div>
 
             <section className="w-full mt-[70px] md:mt-[80px] flex flex-col items-center gap-10 md:gap-[60px]">
-              <p className="max-w-[450px] px-4 md:px-0 text-center text-lg font-bold text-white">
+              <p className="max-w-[370px] px-4 md:px-0 text-center text-lg font-bold text-white">
                 {description}
               </p>
 
@@ -503,48 +507,34 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
 
                         <style>
                           {`
-    .octagon-slider {
-      appearance: none;
-      width: 100%;
-      height: 20px;
-      background: transparent;
-      z-index: 100;
-      position: relative;
-    }
+                                      .image-thumb-slider {
+                                      appearance: none;
+                                      width: 100%;
+                                      height: 20px;
+                                      background: transparent;
+                                    }
 
-    .octagon-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 36px;
-      width: 36px;
-      background: #8959E6; /* fill color */
-      clip-path: polygon(
-        30% 0%, 70% 0%,
-        100% 30%, 100% 70%,
-        70% 100%, 30% 100%,
-        0% 70%, 0% 30%
-      );
-      border: 2px solid white; /* adds a visible border */
-      cursor: pointer;
-      margin-top: -20px;
-      transform: rotate(21deg);
-    }
+                                    .image-thumb-slider::-webkit-slider-thumb {
+                                      -webkit-appearance: none;
+                                      appearance: none;
+                                      height: 40px;
+                                      width: 40px;
+                                      background: url('/assets/Polygonrange.svg') no-repeat center center;
+                                      background-size: cover;
+                                      cursor: pointer;
+                                      border: none;
+                                      margin-top: -3px;
+                                    }
 
-    .octagon-slider::-moz-range-thumb {
-      height: 36px;
-      width: 36px;
-      background: #8959E6;
-      clip-path: polygon(
-        30% 0%, 70% 0%,
-        100% 30%, 100% 70%,
-        70% 100%, 30% 100%,
-        0% 70%, 0% 30%
-      );
-      border: 2px solid white;
-      transform: rotate(21deg);
-      cursor: pointer;
-    }
-  `}
+                                    .image-thumb-slider::-moz-range-thumb {
+                                      height: 20px;
+                                      width: 20px;
+                                      background: url('/path-to-your-image.png') no-repeat center center;
+                                      background-size: cover;
+                                      cursor: pointer;
+                                      border: none;
+                                    }
+                                `}
                         </style>
                         {/* Range Track */}
                         <div className="relative w-full">
@@ -565,11 +555,11 @@ const OnboardingLandscapeClientPage = ({ specialEco, specialEcosystem, cocoon }:
                               min="0"
                               max="100"
                               defaultValue={slider.defaultValue}
-                              className="octagon-slider"
+                              className="w-0 h-0 appearance-none bg-[#231430] border-[#8959E6] border-[4px] z-10 relative image-thumb-slider"
                             />
                           </Tooltip>
 
-                          <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-[#7437AA] transform -translate-y-1/2 z-0" />
+                          {/* <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-[#7437AA] transform -translate-y-1/2 z-0" /> */}
                         </div>
                       </div>
                     ))}
