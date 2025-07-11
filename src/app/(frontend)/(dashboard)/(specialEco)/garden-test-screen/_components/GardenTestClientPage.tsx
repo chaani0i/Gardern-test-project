@@ -23,7 +23,7 @@ const GardenTestClientPage = () => {
       <DesignContextProvider stroke="#5F3F9C" strokeWidth={4}>
         <BodyCard
           title={['creativity', 'Compost']}
-          className="bg-custom-gradient -mt-[90px] w-full justify-start bg-cover flex flex-col gap-10 max-w-[1440px] items-center z-20"
+          className="bg-custom-gradient min-h-[1148px] -mt-[90px] w-full justify-start bg-cover flex flex-col gap-10 max-w-[1440px] items-center z-20"
           headerCardType="separated"
           roofAngle={38}
           headerCardProps={{

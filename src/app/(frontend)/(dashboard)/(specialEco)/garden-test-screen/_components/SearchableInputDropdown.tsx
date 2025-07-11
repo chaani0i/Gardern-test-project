@@ -19,6 +19,7 @@ const SearchableInputDropdown = () => {
 
   const handleItemMouseDown = (label: string) => {
     setQuery(label)
+    setIsFocused(false)
   }
 
   const filteredData = CATEGORY_LIST.filter((item) =>
@@ -48,7 +49,7 @@ const SearchableInputDropdown = () => {
           {filteredData.map((item, idx) => (
             <li
               key={idx}
-              className="px-4 py-2 hover:bg-[#231430] cursor-pointer"
+              className="px-4 py-2 hover:bg-[#231430] hover:rounded-lg cursor-pointer"
               onMouseDown={() => handleItemMouseDown(item.label)}
             >
               {item.label}
