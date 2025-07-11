@@ -34,7 +34,6 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
     onOpenChange?.(false)
   }
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
