@@ -17,7 +17,7 @@ export const WORD_OPTIONS = ['quantum', 'classical', 'special']
 export const CATEGORY_LIST = [
   { label: 'Flowers', bgColor: 'bg-transparent' },
   { label: 'Weather', bgColor: 'bg-[#574569]' },
-  { label: 'Words', bgColor: 'bg-[#825FA3]' },
+  { label: 'Words', bgColor: 'bg-transparent' },
   { label: 'Privacy', bgColor: 'bg-[#574569]' },
   { label: 'Colors', bgColor: 'bg-transparent' },
   { label: 'XR', bgColor: 'bg-[#574569]' },
