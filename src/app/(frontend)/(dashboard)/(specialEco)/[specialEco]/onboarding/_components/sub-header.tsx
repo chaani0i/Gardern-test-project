@@ -10,11 +10,11 @@ import RefreshSoilPage from '@/features/layout/navigation/refresh-soil-page'
 import { useBuilderStepperStore } from '@/stores/builder-stepper-store'
 import YellowFlowerIcon from '@/features/icons/yellow-flower-icon'
 import { useBuilderCreateStepperStore } from '@/stores/builder-create-stepper-store'
+import { useStepperPovider } from '@/app/(frontend)/(dashboard)/StepperPovider'
 
 export const SubHeader: React.FC<SubHeaderProps> = (props) => {
   const pathname = usePathname()
-  // const router = useRouter()
-
+  const { setIsShow, isShow } = useStepperPovider()
   const { stepperContent, currentStep } = useStepperContentContext()
 
   const { builderStepperContent, currentBuilderStep } = useBuilderStepperStore()
@@ -94,6 +94,54 @@ export const SubHeader: React.FC<SubHeaderProps> = (props) => {
             {stepperContent.map((stepper, index) => (
               <StepperNode key={index} index={index} stepper={stepper} currentStep={currentStep} />
             ))}
+          </Rexagon>
+        )}
+        {pathname?.includes('/garden-test-screen') && (
+          <Rexagon
+            className="bg-color-1 px-4 h-[37.81px] flex items-center gap-1"
+            tipAngle={100}
+            strokeWidth={0}
+            overflow={true}
+          >
+            {isShow ? (
+              <>
+                <div
+                  onClick={() => setIsShow(false)}
+                  className="w-8 h-8 flex cursor-pointer items-center justify-center text-color-2 font-black text-[20px]"
+                >
+                  1
+                </div>
+                <div className="relative">
+                  <RegularPolygon
+                    sides={8}
+                    className="w-12 h-12 cursor-pointer bg-color-2"
+                    stroke="rgb(var(--color-1))"
+                    strokeWidth={5}
+                  >
+                    <span className="text-color-1 font-black text-[20px]">2</span>
+                  </RegularPolygon>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="relative">
+                  <RegularPolygon
+                    sides={8}
+                    className="w-12 h-12 cursor-pointer bg-color-2"
+                    stroke="rgb(var(--color-1))"
+                    strokeWidth={5}
+                  >
+                    <span className="text-color-1 font-black text-[20px]">1</span>
+                  </RegularPolygon>
+                </div>
+                <div
+                  onClick={() => setIsShow(true)}
+                  className="w-8 h-8 flex cursor-pointer items-center justify-center text-color-2 font-black text-[20px]"
+                >
+                  2
+                </div>
+              </>
+            )}
           </Rexagon>
         )}
 

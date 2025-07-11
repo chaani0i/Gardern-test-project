@@ -24,10 +24,10 @@ const CategorySidebar = () => {
             className="py-2 pl-2 flex items-center w-[250px] h-[70px] font-bold text-sm text-white cursor-pointer"
             style={{ backgroundColor }}
           >
-            <LeftBracketIcon className="h-4 w-3" fill="rgb(var(--color-1))" strokeWidth={2} />
-            <p className="text-[14px] ml-1 font-black leading-none">inner</p>
-            <RightBracketIcon className="h-4 w-3" fill="rgb(var(--color-1))" strokeWidth={2} />
-            <p className="text-white text-[14px] ml-1">{item.label}</p>
+            <LeftBracketIcon className="h-4 w-3 ml-3" fill="white" strokeWidth={2} />
+            <p className="text-[14px] text-color-1  font-black leading-none">inner</p>
+            <RightBracketIcon className="h-4 w-3" fill="white" strokeWidth={2} />
+            <p className="text-white text-[14px]">{item.label}</p>
           </div>
         )
       })}

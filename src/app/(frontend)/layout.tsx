@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react'
+import type { ReactNode } from 'react'
 import { Montserrat_Alternates } from 'next/font/google'
 import '@/styles/globals.scss'
 import { NextUIProvider } from '@nextui-org/system'
@@ -7,6 +7,7 @@ import { ThemeProvider } from 'next-themes'
 import ReactQueryProvider from '@/components/providers/react-query-provider'
 import getColorTemplates from '@/actions/get-color-templates'
 import DynamicThemeStyles from './dynamic-theme-styles'
+import { StepperPovider } from './(dashboard)/StepperPovider'
 
 export const metadata = {
   description: 'An inner garden application.',
@@ -26,21 +27,19 @@ export default async function RootLayout(props: { children: ReactNode }) {
   const themes = colorTemplates.map((template) => template.id)
 
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={montserratAlternates.className}
-    >
+    <html lang="en" suppressHydrationWarning className={montserratAlternates.className}>
       <body>
         <DynamicThemeStyles colorTemplates={colorTemplates} />
         <main>
-          <AuthProvider>
-            <ReactQueryProvider>
-              <NextUIProvider>
-                <ThemeProvider themes={themes}>{children}</ThemeProvider>
-              </NextUIProvider>
-            </ReactQueryProvider>
-          </AuthProvider>
+          <StepperPovider>
+            <AuthProvider>
+              <ReactQueryProvider>
+                <NextUIProvider>
+                  <ThemeProvider themes={themes}>{children}</ThemeProvider>
+                </NextUIProvider>
+              </ReactQueryProvider>
+            </AuthProvider>
+          </StepperPovider>
         </main>
       </body>
     </html>

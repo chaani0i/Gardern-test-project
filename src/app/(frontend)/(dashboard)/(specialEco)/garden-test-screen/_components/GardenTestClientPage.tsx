@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/atoms/icons'
 import { DesignContextProvider } from '@/hooks/use-design-context'
 import { twMerge } from 'tailwind-merge'
@@ -10,9 +9,11 @@ import { CustomHeaderCard } from '@/features/layout/footer/custom-header-card'
 import GardenTestScreen1 from './GardenTestScreen1'
 import GardenTestScreen2 from './GardenTestScreen2'
 import RadialBeePolygon from './RadialBeePolygon'
+import { useStepperPovider } from '../../../StepperPovider'
+import { useState } from 'react'
 
 const GardenTestClientPage = () => {
-  const [isShow, setIsShow] = useState<boolean | undefined>(undefined)
+  const { setIsShow, isShow } = useStepperPovider()
   const [isHover, setIsHover] = useState<boolean | undefined>(false)
 
   const handleShowNext = () => {
@@ -56,7 +57,7 @@ const GardenTestClientPage = () => {
                   type="button"
                   sides={8}
                   onClick={handleShowPrevious}
-                  className="flex items-center gap-7 size-[85px] bg-[#231430] disabled:bg-color-5 group -translate-x-[calc(50%+8px)]"
+                  className="flex items-center gap-7 size-[85px] bg-[#231430] hover:bg-[#825FA3] disabled:bg-color-5 group -translate-x-[calc(50%+8px)]"
                   stroke={!isHover ? 'rgb(var(--color-2))' : 'rgb(var(--color-1))'}
                   onMouseOver={() => setIsHover(true)}
                   onMouseLeave={() => setIsHover(false)}
@@ -74,7 +75,7 @@ const GardenTestClientPage = () => {
                   type="button"
                   sides={8}
                   onClick={handleShowNext}
-                  className="flex items-center gap-7 size-[85px] bg-[#231430] disabled:bg-color-5 group translate-x-[calc(50%+8px)]"
+                  className="flex items-center gap-7 size-[85px] bg-[#231430] hover:bg-[#825FA3] disabled:bg-color-5 group translate-x-[calc(50%+8px)]"
                   stroke={!isHover ? 'rgb(var(--color-2))' : 'rgb(var(--color-1))'}
                   onMouseOver={() => setIsHover(true)}
                   onMouseLeave={() => setIsHover(false)}
