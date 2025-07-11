@@ -9,6 +9,18 @@ const SearchableInputDropdown = () => {
   const [query, setQuery] = useState('')
   const [isFocused, setIsFocused] = useState(false)
 
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setQuery(e.target.value)
+  }
+
+  const handleFocus = () => {
+    setIsFocused(true)
+  }
+
+  const handleItemMouseDown = (label: string) => {
+    setQuery(label)
+  }
+
   const filteredData = CATEGORY_LIST.filter((item) =>
     item?.label.toLowerCase().includes(query.toLowerCase()),
   )
@@ -19,9 +31,8 @@ const SearchableInputDropdown = () => {
         <Input
           placeholder="| Search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setTimeout(() => setIsFocused(false), 200)}
+          onChange={handleChange}
+          onFocus={handleFocus}
           classNames={{
             input: 'text-white text-[18px] font-bold placeholder:pl-[26px] placeholder:text-white',
             inputWrapper: 'h-[65px] w-[164px] bg-[#8959E6]',
@@ -38,13 +49,14 @@ const SearchableInputDropdown = () => {
             <li
               key={idx}
               className="px-4 py-2 hover:bg-[#231430] cursor-pointer"
-              onMouseDown={() => setQuery(item?.label)}
+              onMouseDown={() => handleItemMouseDown(item.label)}
             >
-              {item?.label}
+              {item.label}
             </li>
           ))}
         </ul>
       )}
+
       <Rectagon className="h-[65px] w-[164px] bg-[#8959E6]" chamferLength={{ x: 40, y: 30 }}>
         <p className="text-white font-bold px-6 py-2 rounded-full text-[18px] flex gap-1">
           | Create

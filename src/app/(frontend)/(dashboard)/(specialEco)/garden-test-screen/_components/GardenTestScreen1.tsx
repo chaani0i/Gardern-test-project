@@ -4,6 +4,7 @@ import { Rexagon } from '@/components/atoms/polygon/rexagon'
 import { Tooltip } from '@/components/atoms/tooltip'
 import { SLIDERS } from '@/utils/constant'
 import React from 'react'
+import '@/styles/slider.css'
 
 const GardenTestScreen1 = () => {
   return (
@@ -54,37 +55,6 @@ const GardenTestScreen1 = () => {
                   {slider.label}
                 </span>
 
-                <style>
-                  {`
-                                      .image-thumb-slider {
-                                      appearance: none;
-                                      width: 100%;
-                                      height: 20px;
-                                      background: transparent;
-                                    }
-
-                                    .image-thumb-slider::-webkit-slider-thumb {
-                                      -webkit-appearance: none;
-                                      appearance: none;
-                                      height: 40px;
-                                      width: 40px;
-                                      background: url('/assets/Polygonrange.svg') no-repeat center center;
-                                      background-size: cover;
-                                      cursor: pointer;
-                                      border: none;
-                                      margin-top: -3px;
-                                    }
-
-                                    .image-thumb-slider::-moz-range-thumb {
-                                      height: 20px;
-                                      width: 20px;
-                                      background: url('/path-to-your-image.png') no-repeat center center;
-                                      background-size: cover;
-                                      cursor: pointer;
-                                      border: none;
-                                    }
-                                `}
-                </style>
                 <div className="relative w-full">
                   <Tooltip
                     content={slider.badge}

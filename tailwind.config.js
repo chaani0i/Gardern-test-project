@@ -1,13 +1,12 @@
 import { nextui } from '@nextui-org/theme'
 
-
 function withOpacityValue(variable) {
   return ({ opacityValue }) => {
     if (opacityValue === undefined) {
-      return `rgb(var(${variable}))`;
+      return `rgb(var(${variable}))`
     }
-    return `rgb(var(${variable}) / ${opacityValue})`;
-  };
+    return `rgb(var(${variable}) / ${opacityValue})`
+  }
 }
 
 /** @type {import('tailwindcss').Config} */
@@ -28,21 +27,25 @@ export default {
     extend: {
       colors: {
         color: {
-        1: withOpacityValue('--color-1'),
-        2: withOpacityValue('--color-2'),
-        3: withOpacityValue('--color-3'),
-        4: withOpacityValue('--color-4'),
-        5: withOpacityValue('--color-5'),
-        6: withOpacityValue('--color-6'),
-        7: withOpacityValue('--color-7'),
-        8: withOpacityValue('--color-8'),
-        9: withOpacityValue('--color-9'),
-        10: withOpacityValue('--color-10'),
-        11: withOpacityValue('--color-11'),
-        12: withOpacityValue('--color-12'),
-        13: withOpacityValue('--color-13'),
-        14: withOpacityValue('--color-14'),
+          1: withOpacityValue('--color-1'),
+          2: withOpacityValue('--color-2'),
+          3: withOpacityValue('--color-3'),
+          4: withOpacityValue('--color-4'),
+          5: withOpacityValue('--color-5'),
+          6: withOpacityValue('--color-6'),
+          7: withOpacityValue('--color-7'),
+          8: withOpacityValue('--color-8'),
+          9: withOpacityValue('--color-9'),
+          10: withOpacityValue('--color-10'),
+          11: withOpacityValue('--color-11'),
+          12: withOpacityValue('--color-12'),
+          13: withOpacityValue('--color-13'),
+          14: withOpacityValue('--color-14'),
         },
+      },
+      backgroundImage: {
+        'custom-gradient':
+          'linear-gradient(to right, rgba(16, 14, 26, 1), rgba(130, 95, 163, 1), rgba(16, 14, 26, 1))',
       },
     },
   },

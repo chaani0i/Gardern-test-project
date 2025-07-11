@@ -1,0 +1,27 @@
+.image-thumb-slider {
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+}
+
+.image-thumb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 40px;
+  width: 40px;
+  background: url('/assets/Polygonrange.svg') no-repeat center center;
+  background-size: cover;
+  cursor: pointer;
+  border: none;
+  margin-top: -3px;
+}
+
+.image-thumb-slider::-moz-range-thumb {
+  height: 40px;
+  width: 40px;
+  background: url('/assets/Polygonrange.svg') no-repeat center center;
+  background-size: cover;
+  cursor: pointer;
+  border: none;
+}

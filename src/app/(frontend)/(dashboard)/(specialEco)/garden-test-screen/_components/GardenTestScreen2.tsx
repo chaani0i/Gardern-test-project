@@ -1,10 +1,10 @@
 import { Rectagon } from '@/components/atoms/polygon/rectagon'
 import React, { useState } from 'react'
-import CategorySidebar from '../../garden-test-screen-2/_components/CategorySidebar'
-import FertilizeHeader from '../../garden-test-screen-2/_components/FertilizeHeader'
-import WordSelector from '../../garden-test-screen-2/_components/WordSelector'
-import SearchableInputDropdown from '../../garden-test-screen-2/_components/SearchableInputDropdown'
-import PolygonIcons from '../../garden-test-screen-2/_components/PolygonIcons'
+import CategorySidebar from './CategorySidebar'
+import FertilizeHeader from './FertilizeHeader'
+import WordSelector from './WordSelector'
+import SearchableInputDropdown from './SearchableInputDropdown'
+import PolygonIcons from './PolygonIcons'
 
 const GardenTestScreen2 = () => {
   const [activePolygon, setActivePolygon] = useState<string | null>(null)
