@@ -23,7 +23,7 @@ const GardenTestClientPage = () => {
       <DesignContextProvider stroke="#5F3F9C" strokeWidth={4}>
         <BodyCard
           title={['creativity', 'Compost']}
-          className="bg-custom-gradient min-h-[1148px] -mt-[90px] w-full justify-start bg-cover flex flex-col gap-10 max-w-[1440px] items-center z-20"
+          className="bg-custom-gradient min-h-[1076px] -mt-[90px] w-full justify-start bg-cover flex flex-col gap-10 max-w-[1440px] items-center z-20"
           headerCardType="separated"
           roofAngle={38}
           headerCardProps={{
@@ -80,18 +80,18 @@ const GardenTestClientPage = () => {
                 tipAngle={75}
                 strokeWidth={3}
                 stroke={'rgb(var(--color-1))'}
-                className="w-[336px] bg-color-1 h-[26px] mt-10 mb-5 md:h-[45px] flex items-center justify-center"
+                className="w-[336px] bg-color-1 h-[26px] mt-3 md:h-[45px] flex items-center justify-center"
               >
                 <p className="text-black font-bold text-[24px]">share your spout</p>
               </CustomHeaderCard>
-              <span className="absolute top-5 left-[45%] text-[24px]">🌸</span>
+              <span className="absolute -top-[10px] left-[45%] text-[24px]">🌸</span>
             </div>
           ) : (
             <CustomHeaderCard
               tipAngle={75}
               strokeWidth={3}
               stroke={'rgb(var(--color-1))'}
-              className="w-[336px] bg-color-1 h-[26px] mt-10 mb-5 md:h-[45px] flex items-center justify-center"
+              className="w-[336px] bg-color-1 h-[26px] mt-12 md:h-[45px] flex items-center justify-center"
             >
               <p className="text-black font-bold text-[24px]">next</p>
             </CustomHeaderCard>

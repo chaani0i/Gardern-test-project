@@ -36,7 +36,7 @@ const GardenTestScreen1 = () => {
                   <RegularOctagon
                     strokeWidth={5}
                     stroke="rgb(var(--color-4))"
-                    className="flex items-center justify-center font-bold text-xs w-[40px] h-[40px] bg-[#1B0B2E] text-white"
+                    className="flex items-center justify-center font-bold text-base w-[50px] h-[50px] bg-[#1B0B2E] text-white"
                   >
                     me
                   </RegularOctagon>
@@ -46,7 +46,7 @@ const GardenTestScreen1 = () => {
                   <RegularOctagon
                     strokeWidth={5}
                     stroke="rgb(var(--color-4))"
-                    className="flex items-center justify-center font-bold text-xs w-[40px] h-[40px] bg-[#1B0B2E] text-white"
+                    className="flex items-center justify-center font-bold text-base w-[50px] h-[50px] bg-[#1B0B2E] text-white"
                   >
                     AI
                   </RegularOctagon>
