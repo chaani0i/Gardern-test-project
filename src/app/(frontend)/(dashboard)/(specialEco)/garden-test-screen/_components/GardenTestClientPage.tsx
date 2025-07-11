@@ -9,7 +9,7 @@ import { BodyCard } from '@/components/organisms/body-card/body-card'
 import { CustomHeaderCard } from '@/features/layout/footer/custom-header-card'
 import GardenTestScreen1 from './GardenTestScreen1'
 import GardenTestScreen2 from './GardenTestScreen2'
-import RadialBeePolygon from '../../garden-test-screen-2/_components/RadialBeePolygon'
+import RadialBeePolygon from './RadialBeePolygon'
 
 const GardenTestClientPage = () => {
   const [isShow, setIsShow] = useState<boolean | undefined>(undefined)
