@@ -51,7 +51,7 @@ const GardenTestScreen1 = () => {
                     AI
                   </RegularOctagon>
                 </div>
-                <span className="absolute -top-9 left-8 text-[20px] font-bold capitalize text-white">
+                <span className="absolute -top-9 left-8 text-[20px] font-bold text-white">
                   {slider.label}
                 </span>
 

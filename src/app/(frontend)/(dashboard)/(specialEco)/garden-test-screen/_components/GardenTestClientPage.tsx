@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/atoms/icons'
 import { DesignContextProvider } from '@/hooks/use-design-context'
 import { twMerge } from 'tailwind-merge'
@@ -10,10 +9,10 @@ import { CustomHeaderCard } from '@/features/layout/footer/custom-header-card'
 import GardenTestScreen1 from './GardenTestScreen1'
 import GardenTestScreen2 from './GardenTestScreen2'
 import RadialBeePolygon from './RadialBeePolygon'
+import { useStepperPovider } from '../../../StepperPovider'
 
 const GardenTestClientPage = () => {
-  const [isShow, setIsShow] = useState<boolean | undefined>(undefined)
-
+  const { setIsShow, isShow } = useStepperPovider()
   const handleShowNext = () => setIsShow(true)
   const handleShowPrevious = () => setIsShow(false)
 

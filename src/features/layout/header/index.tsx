@@ -71,14 +71,17 @@ export default function DashboardHeader({ specialEco }: DashboardHeaderProps) {
               <Logo className="h-[60px] w-[130px] overflow-hidden text-color-2" />
             </Link>
 
-            <Link href={'/'} className="group text-color-2 hover:text-color-1 flex gap-2">
+            <Link
+              href={'/'}
+              className="group max-[1200px]:hidden text-color-2 hover:text-color-1 flex gap-2"
+            >
               <span className="text-center text-color-1 text-base sm:text-[20px] font-black">
                 Create
               </span>
             </Link>
           </nav>
 
-          <nav className="h-full flex-1 flex items-center justify-start gap-2">
+          <nav className="h-full flex-1 max-[1200px]:ml-10 ml-1 flex items-center justify-start gap-2">
             <div
               className={twMerge('flex items-center gap-[10px]', width > 1200 ? 'px-10' : 'px-0')}
             >
