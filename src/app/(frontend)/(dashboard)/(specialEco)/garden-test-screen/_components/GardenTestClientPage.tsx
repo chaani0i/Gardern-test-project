@@ -10,11 +10,20 @@ import GardenTestScreen1 from './GardenTestScreen1'
 import GardenTestScreen2 from './GardenTestScreen2'
 import RadialBeePolygon from './RadialBeePolygon'
 import { useStepperPovider } from '../../../StepperPovider'
+import { useState } from 'react'
 
 const GardenTestClientPage = () => {
   const { setIsShow, isShow } = useStepperPovider()
-  const handleShowNext = () => setIsShow(true)
-  const handleShowPrevious = () => setIsShow(false)
+  const [isHover, setIsHover] = useState<boolean | undefined>(false)
+
+  const handleShowNext = () => {
+    setIsHover(false)
+    setIsShow(true)
+  }
+  const handleShowPrevious = () => {
+    setIsHover(false)
+    setIsShow(false)
+  }
 
   return (
     <div className="flex size-full flex-col items-center">
@@ -48,10 +57,14 @@ const GardenTestClientPage = () => {
                   type="button"
                   sides={8}
                   onClick={handleShowPrevious}
-                  className="flex items-center gap-7 size-[85px] bg-[#231430] disabled:bg-color-5 group -translate-x-[calc(50%+8px)]"
-                  stroke="rgb(var(--color-2))"
+                  className="flex items-center gap-7 size-[85px] bg-[#231430] hover:bg-[#825FA3] disabled:bg-color-5 group -translate-x-[calc(50%+8px)]"
+                  stroke={!isHover ? 'rgb(var(--color-2))' : 'rgb(var(--color-1))'}
+                  onMouseOver={() => setIsHover(true)}
+                  onMouseLeave={() => setIsHover(false)}
                 >
-                  <ArrowLeftIcon className={twMerge(`size-[28px] `, 'text-color-2')} />
+                  <ArrowLeftIcon
+                    className={twMerge(`size-[28px]`, !isHover ? 'text-color-2' : 'text-color-1')}
+                  />
                 </RegularPolygon>
               ) : (
                 <div />
@@ -62,10 +75,14 @@ const GardenTestClientPage = () => {
                   type="button"
                   sides={8}
                   onClick={handleShowNext}
-                  className="flex items-center gap-7 size-[85px] bg-[#231430] disabled:bg-color-5 group translate-x-[calc(50%+8px)]"
-                  stroke="rgb(var(--color-2))"
+                  className="flex items-center gap-7 size-[85px] bg-[#231430] hover:bg-[#825FA3] disabled:bg-color-5 group translate-x-[calc(50%+8px)]"
+                  stroke={!isHover ? 'rgb(var(--color-2))' : 'rgb(var(--color-1))'}
+                  onMouseOver={() => setIsHover(true)}
+                  onMouseLeave={() => setIsHover(false)}
                 >
-                  <ArrowRightIcon className="size-[28px] text-color-2" />
+                  <ArrowRightIcon
+                    className={twMerge(`size-[28px]`, !isHover ? 'text-color-2' : 'text-color-1')}
+                  />
                 </RegularPolygon>
               )}
             </div>
