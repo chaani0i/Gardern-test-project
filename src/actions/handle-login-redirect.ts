@@ -30,8 +30,8 @@ export default async function handleLoginRedirect() {
   console.log('Cocoon:', cocoon)
 
   if (!cocoon || cocoon.length === 0) {
-    return redirect('/garden-test-screen1')
+    return redirect('/garden-test-screen')
   }
 
-  return redirect('/garden-test-screen1')
+  return redirect('/garden-test-screen')
 }

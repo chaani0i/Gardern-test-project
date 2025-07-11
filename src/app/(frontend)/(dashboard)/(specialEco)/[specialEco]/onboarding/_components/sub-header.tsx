@@ -42,6 +42,7 @@ export const SubHeader: React.FC<SubHeaderProps> = (props) => {
         )}
 
         <TutorialVideoCard iconOnly />
+        <p className="text-color-1 text-[16px] font-extrabold">peace</p>
 
         {pathname?.endsWith('/onboarding/zone') && <RefreshSoilPage />}
       </div>
