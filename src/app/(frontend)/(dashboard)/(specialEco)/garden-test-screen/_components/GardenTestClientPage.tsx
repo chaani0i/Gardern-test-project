@@ -13,9 +13,16 @@ import RadialBeePolygon from './RadialBeePolygon'
 
 const GardenTestClientPage = () => {
   const [isShow, setIsShow] = useState<boolean | undefined>(undefined)
+  const [isHover, setIsHover] = useState<boolean | undefined>(false)
 
-  const handleShowNext = () => setIsShow(true)
-  const handleShowPrevious = () => setIsShow(false)
+  const handleShowNext = () => {
+    setIsHover(false)
+    setIsShow(true)
+  }
+  const handleShowPrevious = () => {
+    setIsHover(false)
+    setIsShow(false)
+  }
 
   return (
     <div className="flex size-full flex-col items-center">
@@ -50,9 +57,13 @@ const GardenTestClientPage = () => {
                   sides={8}
                   onClick={handleShowPrevious}
                   className="flex items-center gap-7 size-[85px] bg-[#231430] disabled:bg-color-5 group -translate-x-[calc(50%+8px)]"
-                  stroke="rgb(var(--color-2))"
+                  stroke={!isHover ? 'rgb(var(--color-2))' : 'rgb(var(--color-1))'}
+                  onMouseOver={() => setIsHover(true)}
+                  onMouseLeave={() => setIsHover(false)}
                 >
-                  <ArrowLeftIcon className={twMerge(`size-[28px] `, 'text-color-2')} />
+                  <ArrowLeftIcon
+                    className={twMerge(`size-[28px]`, !isHover ? 'text-color-2' : 'text-color-1')}
+                  />
                 </RegularPolygon>
               ) : (
                 <div />
@@ -64,9 +75,13 @@ const GardenTestClientPage = () => {
                   sides={8}
                   onClick={handleShowNext}
                   className="flex items-center gap-7 size-[85px] bg-[#231430] disabled:bg-color-5 group translate-x-[calc(50%+8px)]"
-                  stroke="rgb(var(--color-2))"
+                  stroke={!isHover ? 'rgb(var(--color-2))' : 'rgb(var(--color-1))'}
+                  onMouseOver={() => setIsHover(true)}
+                  onMouseLeave={() => setIsHover(false)}
                 >
-                  <ArrowRightIcon className="size-[28px] text-color-2" />
+                  <ArrowRightIcon
+                    className={twMerge(`size-[28px]`, !isHover ? 'text-color-2' : 'text-color-1')}
+                  />
                 </RegularPolygon>
               )}
             </div>
