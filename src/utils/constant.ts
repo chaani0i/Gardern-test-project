@@ -29,3 +29,35 @@ export const ICONS = [
   { key: 'bullshit', img: '/assets/Bullshit.svg', tooltip: '⟨inner⟩ BullShit' },
   { key: 'mount', img: '/assets/mount.svg', tooltip: '⟨inner⟩ Mount' },
 ]
+export const SLIDERS = [
+  {
+    id: 'big-ideas',
+    label: 'big ideas',
+    badge: 'the spark that ignites your vision',
+    defaultValue: 50,
+  },
+  {
+    id: 'main-points',
+    label: 'main points',
+    badge: 'the spark that ignites your vision',
+    defaultValue: 50,
+  },
+  {
+    id: 'facts',
+    label: 'facts and flourishes',
+    badge: 'the spark that ignites your vision',
+    defaultValue: 50,
+  },
+  {
+    id: 'editing',
+    label: 'editing',
+    badge: 'the spark that ignites your vision',
+    defaultValue: 50,
+  },
+  {
+    id: 'polish',
+    label: 'final polish',
+    badge: 'the spark that ignites your vision',
+    defaultValue: 50,
+  },
+]

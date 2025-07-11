@@ -66,7 +66,7 @@ export default function DashboardHeader({ specialEco }: DashboardHeaderProps) {
         classNames={{ wrapper: 'max-w-[unset] bg-transparent items-start' }}
       >
         <div className="relative w-full h-[60px] flex items-center justify-between">
-          <nav className="h-full flex-1 flex items-center justify-start gap-8 ">
+          <nav className="h-full flex-1 flex items-center justify-start gap-2 ">
             <Link href={'/'}>
               <Logo className="h-[60px] w-[130px] overflow-hidden text-color-2" />
             </Link>
