@@ -87,14 +87,16 @@ const GardenTestClientPage = () => {
               <span className="absolute -top-[10px] left-[45%] text-[24px]">🌸</span>
             </div>
           ) : (
-            <CustomHeaderCard
-              tipAngle={75}
-              strokeWidth={3}
-              stroke={'rgb(var(--color-1))'}
-              className="w-[336px] bg-color-1 h-[26px] mt-12 md:h-[45px] flex items-center justify-center"
-            >
-              <p className="text-black font-bold text-[24px]">next</p>
-            </CustomHeaderCard>
+            <div onClick={handleShowNext} className="mt-12 cursor-pointer">
+              <CustomHeaderCard
+                tipAngle={75}
+                strokeWidth={3}
+                stroke={'rgb(var(--color-1))'}
+                className="w-[336px] bg-color-1 h-[26px]  md:h-[45px] flex items-center justify-center"
+              >
+                <p className="text-black font-bold text-[24px]">next</p>
+              </CustomHeaderCard>
+            </div>
           )}
         </BodyCard>
       </DesignContextProvider>

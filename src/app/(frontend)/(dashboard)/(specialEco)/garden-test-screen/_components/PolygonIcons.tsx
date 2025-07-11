@@ -22,25 +22,21 @@ const PolygonIcons = ({ activePolygon, handlePolygonClick }: any) => {
         }
 
         return key === 'tea' || key === 'mount' ? (
-          <CustomDropdown
+          <Tooltip
             key={key}
-            menuItems={key === 'tea' ? TEA_MENU_ITEMS : MOUNT_MENU_ITEMS}
-            activeItemLabel={key === 'tea' ? 'Tea' : 'nature'}
-            triggerComponent={({ ...props }) => (
-              <RegularPolygon {...props}>
-                <div className="group">
-                  <Tooltip className="bg-color-1 text-black font-extrabold" content={tooltip}>
-                    {commonProps.children}
-                  </Tooltip>
-                </div>
-              </RegularPolygon>
-            )}
-            triggerProps={{
-              ...commonProps,
-              children: commonProps.children,
-            }}
-            onOpenChange={(isOpen) => isOpen && handlePolygonClick(key)}
-          />
+            className="bg-color-1 mr-24 max-w-[160px] text-black font-extrabold"
+            content={tooltip}
+          >
+            <div>
+              <CustomDropdown
+                menuItems={key === 'tea' ? TEA_MENU_ITEMS : MOUNT_MENU_ITEMS}
+                activeItemLabel={key === 'tea' ? 'Tea' : 'nature'}
+                triggerComponent={RegularPolygon}
+                triggerProps={commonProps}
+                onOpenChange={(isOpen) => isOpen && handlePolygonClick(key)}
+              />
+            </div>
+          </Tooltip>
         ) : (
           <Tooltip key={key} className="bg-color-1 text-black font-extrabold" content={tooltip}>
             <RegularPolygon {...commonProps} onClick={() => handlePolygonClick(key)} />

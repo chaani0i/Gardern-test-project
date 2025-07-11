@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
-import { Tooltip } from '@/components/atoms/tooltip'
 
 export interface MenuItem {
   label: string
@@ -13,7 +12,6 @@ interface CustomDropdownProps {
   activeItemLabel: string
   triggerComponent: React.ComponentType<any>
   triggerProps: Record<string, any>
-  tooltipContent?: string
   onOpenChange?: (open: boolean) => void
 }
 
@@ -22,7 +20,6 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
   activeItemLabel,
   triggerComponent: Trigger,
   triggerProps,
-  tooltipContent,
   onOpenChange,
 }) => {
   const [isOpen, setIsOpen] = useState(false)
@@ -60,15 +57,7 @@ const CustomDropdown: React.FC<CustomDropdownProps> = ({
 
   return (
     <div className="relative" ref={dropdownRef}>
-      <div onClick={handleToggle}>
-        {tooltipContent ? (
-          <Tooltip className="bg-color-1 text-black font-extrabold" content={tooltipContent}>
-            <Trigger {...triggerProps} />
-          </Tooltip>
-        ) : (
-          <Trigger {...triggerProps} />
-        )}
-      </div>
+      <Trigger {...triggerProps} onClick={handleToggle} />
 
       {isOpen && (
         <ul className="absolute bottom-16 -right-4 w-[150px] mt-2 bg-[#5A2761] text-white border rounded-lg shadow-md max-h-[250px] overflow-y-auto z-50">
