@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Input } from '@/components/atoms/input'
 import { Rectagon } from '@/components/atoms/polygon/rectagon'
 import { CATEGORY_LIST } from '@/utils/constant'
@@ -8,6 +8,7 @@ import { CATEGORY_LIST } from '@/utils/constant'
 const SearchableInputDropdown = () => {
   const [query, setQuery] = useState('')
   const [isFocused, setIsFocused] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value)
@@ -26,8 +27,21 @@ const SearchableInputDropdown = () => {
     item?.label.toLowerCase().includes(query.toLowerCase()),
   )
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setIsFocused(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
+
   return (
-    <div className="flex w-[380px] relative justify-around">
+    <div ref={containerRef} className="flex w-[380px] relative justify-around">
       <div className="relative">
         <Input
           placeholder="| Search"
@@ -45,7 +59,7 @@ const SearchableInputDropdown = () => {
       </div>
 
       {isFocused && filteredData.length > 0 && (
-        <ul className="absolute z-10 w-[50%] mt-2 bg-[#5A2761] text-white border rounded-lg shadow-md max-h-[250px]">
+        <ul className="absolute z-10 w-[50%] mt-2 bg-[#5A2761] text-white border rounded-lg shadow-md max-h-[250px] overflow-auto">
           {filteredData.map((item, idx) => (
             <li
               key={idx}
